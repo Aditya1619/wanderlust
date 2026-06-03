@@ -1,0 +1,111 @@
+<%- layout('/layouts/boilerplate') %>
+
+<div class="new-container">
+  <h3>Create Listing</h3>
+
+  <form 
+    method="POST" 
+    action="/listings" 
+    class="needs-validation" 
+    novalidate
+    enctype="multipart/form-data"
+  >
+
+    <!-- TITLE -->
+    <div class="form-item">
+      <label>Title</label>
+
+      <input 
+        type="text" 
+        name="listing[title]" 
+        required
+      >
+
+      <div class="valid-feedback">Looks good!</div>
+
+      <div class="invalid-feedback">
+        Please enter a title
+      </div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="form-item">
+      <label>Description</label>
+
+      <textarea
+        name="listing[description]"
+        rows="4"
+        required
+      ></textarea>
+
+      <div class="invalid-feedback">
+        Please enter description
+      </div>
+    </div>
+
+    <!-- IMAGE URL -->
+    <div class="form-item">
+      <label>Upload Image</label>
+
+      <input
+        type="file"
+        name="listing[image]"
+        required
+      >
+
+      <div class="invalid-feedback">
+        Please enter image URL
+      </div>
+    </div>
+
+    <!-- PRICE -->
+    <div class="form-item">
+      <label>Price</label>
+
+      <input 
+        type="number" 
+        name="listing[price]" 
+        required
+      >
+
+      <div class="invalid-feedback">
+        Enter price
+      </div>
+    </div>
+
+    <!-- LOCATION -->
+    <div class="form-item">
+      <label>Location</label>
+
+      <input 
+        type="text" 
+        name="listing[location]" 
+        required
+      >
+
+      <div class="invalid-feedback">
+        Enter location
+      </div>
+    </div>
+
+    <!-- COUNTRY -->
+    <div class="form-item">
+      <label>Country</label>
+
+      <input 
+        type="text" 
+        name="listing[country]" 
+        required
+      >
+
+      <div class="invalid-feedback">
+        Enter country
+      </div>
+    </div>
+
+    <button class="add-btn">
+      Add
+    </button>
+
+  </form>
+</div>

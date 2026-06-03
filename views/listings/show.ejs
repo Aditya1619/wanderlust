@@ -1,0 +1,208 @@
+<%- layout('/layouts/boilerplate') %>
+
+<div class="show-container">
+
+  <!-- IMAGE -->
+  <img src="<%= listing.image.url %>" class="show-img" alt="<%= listing.title %>">
+
+  <!-- TITLE -->
+  <h2><%= listing.title %></h2>
+
+  <!-- PRICE -->
+  <p class="price">
+    ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+  </p>
+
+  <!-- OWNER -->
+  <p>
+    <b><i>Owned By :- </i></b>
+    <i><%= listing.owner.username %></i>
+  </p>
+
+  <!-- DESCRIPTION -->
+  <p class="desc">
+    <%= listing.description %>
+  </p>
+
+  <!-- LOCATION -->
+  <p class="loc">
+    <%= listing.location %>, <%= listing.country %>
+  </p>
+
+  <!-- EDIT & DELETE -->
+  <% if(currUser && currUser._id.equals(listing.owner._id)){ %>
+
+    <div class="btns">
+
+      <a href="/listings/<%= listing._id %>/edit" class="edit-btn">
+        Edit
+      </a>
+
+      <form
+        method="POST"
+        action="/listings/<%= listing._id %>?_method=DELETE"
+      >
+        <button class="delete-btn">
+          Delete
+        </button>
+      </form>
+
+    </div>
+
+  <% } %>
+
+  <hr>
+
+  <!-- REVIEW FORM -->
+  <h4>Leave a Review</h4>
+
+  <% if(currUser){ %>
+
+    <form
+      action="/listings/<%= listing._id %>/reviews"
+      method="POST"
+    >
+
+      <label>Rating</label>
+
+      <select name="review[rating]" required>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+      </select>
+
+      <br><br>
+
+      <textarea
+        name="review[comment]"
+        placeholder="Write your review..."
+        required
+      ></textarea>
+
+      <br>
+
+      <button class="review-btn">
+        Submit
+      </button>
+
+    </form>
+
+  <% } else { %>
+
+    <p>
+      Please <a href="/login">Login</a> to add review.
+    </p>
+
+  <% } %>
+
+  <hr>
+
+  <!-- ALL REVIEWS -->
+  <h4>All Reviews</h4>
+
+  <div class="reviews-container">
+
+    <% for(let review of listing.reviews){ %>
+
+      <div class="review-card">
+
+        <!-- AUTHOR -->
+        <p>
+          <b>@<%= review.author.username %></b>
+        </p>
+
+        <!-- RATING -->
+        <p class="review-rating">
+          ⭐ <%= review.rating %> / 5
+        </p>
+
+        <!-- COMMENT -->
+        <p>
+          <%= review.comment %>
+        </p>
+
+        <!-- OWNER CHECK -->
+        <% if(currUser && review.author._id.equals(currUser._id)){ %>
+
+          <div class="review-actions">
+
+            <!-- DELETE -->
+            <form
+              method="POST"
+              action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+            >
+
+              <button class="delete-btn">
+                Delete
+              </button>
+
+            </form>
+
+            <!-- EDIT BUTTON -->
+            <button
+              onclick="toggleEdit('<%= review._id %>')"
+              class="edit-btn"
+            >
+              Edit
+            </button>
+
+          </div>
+
+          <!-- EDIT FORM -->
+          <form
+            id="edit-<%= review._id %>"
+            class="edit-form"
+            method="POST"
+            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=PUT"
+            style="display:none;"
+          >
+
+            <select name="review[rating]" required>
+              <option value="5">⭐⭐⭐⭐⭐</option>
+              <option value="4">⭐⭐⭐⭐</option>
+              <option value="3">⭐⭐⭐</option>
+              <option value="2">⭐⭐</option>
+              <option value="1">⭐</option>
+            </select>
+
+            <br><br>
+
+            <textarea
+              name="review[comment]"
+              required
+            ><%= review.comment %></textarea>
+
+            <br>
+
+            <button class="review-btn">
+              Update
+            </button>
+
+          </form>
+
+        <% } %>
+
+      </div>
+
+    <% } %>
+
+  </div>
+
+</div>
+
+<!-- TOGGLE EDIT FORM -->
+<script>
+  function toggleEdit(id) {
+
+    const form = document.getElementById("edit-" + id);
+
+    if(form.style.display === "none"){
+      form.style.display = "block";
+    } else {
+      form.style.display = "none";
+    }
+
+  }
+</script>
